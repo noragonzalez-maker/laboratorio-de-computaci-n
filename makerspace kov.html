@@ -1,0 +1,248 @@
+
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8">
+<style>
+  body { margin:0; padding:0; background:transparent; font-family: var(--font-sans, sans-serif); }
+  .wrap { padding: 12px 0 4px; }
+  h3 { font-size:13px; font-weight:500; color:var(--color-text-primary); text-align:center; margin:0 0 4px; letter-spacing:.04em; text-transform:uppercase; }
+  .sub { font-size:10px; color:var(--color-text-tertiary); text-align:center; margin-bottom:10px; letter-spacing:.06em; }
+  svg { display:block; width:100%; }
+
+  /* legend */
+  .legend { display:flex; flex-wrap:wrap; gap:6px 18px; justify-content:center; margin:10px 0 0; }
+  .li { display:flex; align-items:center; gap:5px; font-size:10px; color:var(--color-text-secondary); }
+  .lb { width:12px; height:12px; border-radius:2px; flex-shrink:0; }
+
+  /* tooltip */
+  .tip { position:fixed; background:var(--color-background-primary); border:1px solid var(--color-border-primary);
+         border-radius:6px; padding:5px 10px; font-size:11px; color:var(--color-text-primary);
+         pointer-events:none; opacity:0; transition:opacity .15s; z-index:99; white-space:nowrap;
+         box-shadow:0 2px 8px rgba(0,0,0,.12); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h3>Makerspace KOV — Plano de distribución</h3>
+  <p class="sub">Plano arquitectónico · Escala aproximada</p>
+
+  <svg viewBox="0 0 820 480" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <!-- Hatch pattern for floor -->
+      <pattern id="floor" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse">
+        <rect width="20" height="20" fill="#F7F6F2"/>
+        <line x1="0" y1="20" x2="20" y2="0" stroke="#EBEBDE" stroke-width="0.5"/>
+      </pattern>
+      <!-- Hatch for windows -->
+      <pattern id="win-hatch" x="0" y="0" width="6" height="6" patternUnits="userSpaceOnUse">
+        <line x1="0" y1="6" x2="6" y2="0" stroke="#90CCE8" stroke-width="1"/>
+      </pattern>
+    </defs>
+
+    <!-- ═══ ROOM ═══ -->
+    <!-- Floor -->
+    <rect x="70" y="40" width="700" height="400" fill="url(#floor)"/>
+    <!-- Outer walls -->
+    <rect x="70" y="40" width="700" height="400" fill="none" stroke="#2C2C2A" stroke-width="6" rx="0"/>
+    <!-- Inner wall line (thinner) -->
+    <rect x="76" y="46" width="688" height="388" fill="none" stroke="#2C2C2A" stroke-width="2" rx="0"/>
+
+    <!-- ═══ DOOR — left wall, lower third ═══ -->
+    <!-- Door gap in wall -->
+    <rect x="64" y="310" width="14" height="72" fill="url(#floor)"/>
+    <!-- Door leaf -->
+    <line x1="76" y1="310" x2="76" y2="382" stroke="#F7F6F2" stroke-width="6"/>
+    <!-- Door swing arc -->
+    <path d="M76 382 Q122 382 122 336" fill="none" stroke="#888780" stroke-width="1" stroke-dasharray="5 3"/>
+    <line x1="76" y1="382" x2="122" y2="336" stroke="#888780" stroke-width="1.5"/>
+    <!-- Door label -->
+    <text font-size="9" fill="#888780" x="52" y="360" text-anchor="middle" font-family="var(--font-sans)" transform="rotate(-90,52,360)">PUERTA</text>
+
+    <!-- ═══ WINDOWS — left wall (2 tall ones) ═══ -->
+    <!-- Window 1 left -->
+    <rect x="64" y="55" width="14" height="90" rx="2" fill="url(#win-hatch)" stroke="#5BB3D4" stroke-width="1.5"/>
+    <!-- Window 2 left -->
+    <rect x="64" y="175" width="14" height="90" rx="2" fill="url(#win-hatch)" stroke="#5BB3D4" stroke-width="1.5"/>
+    <!-- Window glass highlight -->
+    <rect x="65" y="56" width="5" height="88" rx="1" fill="#B5D4F4" opacity=".45"/>
+    <rect x="65" y="176" width="5" height="88" rx="1" fill="#B5D4F4" opacity=".45"/>
+    <!-- Window labels -->
+    <text font-size="8" fill="#185FA5" x="50" y="102" text-anchor="middle" font-family="var(--font-sans)" transform="rotate(-90,50,102)">VENTANA</text>
+    <text font-size="8" fill="#185FA5" x="50" y="222" text-anchor="middle" font-family="var(--font-sans)" transform="rotate(-90,50,222)">VENTANA</text>
+
+    <!-- ═══ WINDOWS — right wall (2 tall ones) ═══ -->
+    <rect x="762" y="55"  width="14" height="90" rx="2" fill="url(#win-hatch)" stroke="#5BB3D4" stroke-width="1.5"/>
+    <rect x="762" y="175" width="14" height="90" rx="2" fill="url(#win-hatch)" stroke="#5BB3D4" stroke-width="1.5"/>
+    <rect x="769" y="56" width="5" height="88" rx="1" fill="#B5D4F4" opacity=".45"/>
+    <rect x="769" y="176" width="5" height="88" rx="1" fill="#B5D4F4" opacity=".45"/>
+    <text font-size="8" fill="#185FA5" x="786" y="102" text-anchor="middle" font-family="var(--font-sans)" transform="rotate(90,786,102)">VENTANA</text>
+    <text font-size="8" fill="#185FA5" x="786" y="222" text-anchor="middle" font-family="var(--font-sans)" transform="rotate(90,786,222)">VENTANA</text>
+
+    <!-- ═══ GRID/AXES (subtle) ═══ -->
+    <!-- Compass rose -->
+    <text font-size="10" fill="#B4B2A9" x="756" y="432" text-anchor="middle" font-family="var(--font-sans)">↑ N</text>
+
+    <!-- ══════════════════════════════════════════════
+         MOBILIARIO — TOP WALL (from image, right side)
+    ══════════════════════════════════════════════ -->
+
+    <!-- MUEBLE TABLETS (verde oscuro) — esquina sup derecha -->
+    <g id="tablets" style="cursor:pointer" onmouseenter="showTip(event,'Mueble de tablets')" onmouseleave="hideTip()">
+      <rect x="668" y="46" width="96" height="52" rx="4" fill="#3B6D11" stroke="#27500A" stroke-width="1.5"/>
+      <!-- Tablet slots suggestion -->
+      <line x1="682" y1="50" x2="682" y2="94" stroke="#27500A" stroke-width="1" opacity=".5"/>
+      <line x1="700" y1="50" x2="700" y2="94" stroke="#27500A" stroke-width="1" opacity=".5"/>
+      <line x1="718" y1="50" x2="718" y2="94" stroke="#27500A" stroke-width="1" opacity=".5"/>
+      <line x1="736" y1="50" x2="736" y2="94" stroke="#27500A" stroke-width="1" opacity=".5"/>
+      <line x1="754" y1="50" x2="754" y2="94" stroke="#27500A" stroke-width="1" opacity=".5"/>
+      <text font-size="7.5" font-weight="500" fill="#C0DD97" x="716" y="66" text-anchor="middle" font-family="var(--font-sans)">TABLETS</text>
+      <text font-size="7" fill="#C0DD97" x="716" y="79" text-anchor="middle" font-family="var(--font-sans)">Resguardo</text>
+    </g>
+
+    <!-- ESTANTE k'nex / LEGO / BEE BOTS (amarillo) — junto a tablets -->
+    <g id="estante" style="cursor:pointer" onmouseenter="showTip(event,'Estante: k\'nex · legos · bloques · bee bots')" onmouseleave="hideTip()">
+      <rect x="556" y="46" width="108" height="52" rx="4" fill="#BA7517" stroke="#854F0B" stroke-width="1.5"/>
+      <!-- Shelf lines -->
+      <line x1="556" y1="65" x2="664" y2="65" stroke="#854F0B" stroke-width="1" opacity=".5"/>
+      <line x1="556" y1="80" x2="664" y2="80" stroke="#854F0B" stroke-width="1" opacity=".5"/>
+      <text font-size="7.5" font-weight="500" fill="#FAEEDA" x="610" y="61" text-anchor="middle" font-family="var(--font-sans)">ESTANTE</text>
+      <text font-size="6.5" fill="#FAC775" x="610" y="73" text-anchor="middle" font-family="var(--font-sans)">k'nex · legos</text>
+      <text font-size="6.5" fill="#FAC775" x="610" y="86" text-anchor="middle" font-family="var(--font-sans)">bloques · bee bots</text>
+    </g>
+
+    <!-- MUEBLE BAJO MATERIALES MANUALIDADES (gris) — pared derecha, no cubre ventana -->
+    <g id="mueble-bajo" style="cursor:pointer" onmouseenter="showTip(event,'Mueble bajo — materiales de manualidades')" onmouseleave="hideTip()">
+      <rect x="722" y="280" width="42" height="120" rx="4" fill="#888780" stroke="#5F5E5A" stroke-width="1.5"/>
+      <!-- Drawer suggestion -->
+      <rect x="728" y="292" width="30" height="18" rx="2" fill="#5F5E5A" opacity=".4"/>
+      <rect x="728" y="316" width="30" height="18" rx="2" fill="#5F5E5A" opacity=".4"/>
+      <rect x="728" y="340" width="30" height="18" rx="2" fill="#5F5E5A" opacity=".4"/>
+      <rect x="728" y="364" width="30" height="18" rx="2" fill="#5F5E5A" opacity=".4"/>
+      <text font-size="7" font-weight="500" fill="#F1EFE8" x="743" y="296" text-anchor="middle" font-family="var(--font-sans)" transform="rotate(90,743,340)">MANUALIDADES</text>
+    </g>
+
+    <!-- ESCRITORIO MAESTRA (café) — esquina inf derecha -->
+    <g id="escritorio" style="cursor:pointer" onmouseenter="showTip(event,'Escritorio de la maestra')" onmouseleave="hideTip()">
+      <rect x="640" y="376" width="118" height="60" rx="4" fill="#8B5E3C" stroke="#6B4528" stroke-width="1.5"/>
+      <!-- Monitor hint -->
+      <rect x="680" y="382" width="32" height="22" rx="3" fill="#412402" opacity=".7"/>
+      <line x1="696" y1="404" x2="696" y2="410" stroke="#412402" stroke-width="2" opacity=".5"/>
+      <!-- Chair suggestion (circle) -->
+      <circle cx="700" cy="454" r="16" fill="none" stroke="#8B5E3C" stroke-width="1.5" stroke-dasharray="4 3" opacity=".7"/>
+      <text font-size="8" font-weight="500" fill="#FAEEDA" x="700" y="401" text-anchor="middle" font-family="var(--font-sans)">MAESTRA</text>
+      <text font-size="7" fill="#EF9F27" x="700" y="413" text-anchor="middle" font-family="var(--font-sans)">Escritorio</text>
+    </g>
+
+    <!-- PANTALLA TV (negro) — pared inferior, centro -->
+    <g id="tv" style="cursor:pointer" onmouseenter="showTip(event,'Pantalla de TV — pared sur')" onmouseleave="hideTip()">
+      <rect x="260" y="427" width="200" height="16" rx="3" fill="#2C2C2A" stroke="#444441" stroke-width="1.2"/>
+      <!-- Screen glare -->
+      <rect x="265" y="429" width="40" height="12" rx="1" fill="#5F5E5A" opacity=".25"/>
+      <!-- Stand -->
+      <line x1="360" y1="436" x2="360" y2="443" stroke="#2C2C2A" stroke-width="3"/>
+      <rect x="345" y="443" width="30" height="4" rx="2" fill="#2C2C2A"/>
+      <text font-size="8" font-weight="500" fill="#F1EFE8" x="360" y="440" text-anchor="middle" font-family="var(--font-sans)">PANTALLA TV</text>
+    </g>
+
+    <!-- ══════════════════════════════════════════════
+         MESAS ALUMNOS — 4 mesas redondas
+         (siguiendo el layout de la imagen: 2 arriba izq, 2 abajo der)
+    ══════════════════════════════════════════════ -->
+
+    <!-- Mesa A: arriba izquierda -->
+    <g id="mesaA" style="cursor:pointer" onmouseenter="showTip(event,'Mesa de trabajo A — 5-6 alumnos')" onmouseleave="hideTip()">
+      <circle cx="215" cy="170" r="66" fill="#F1EFE8" stroke="#2C2C2A" stroke-width="2"/>
+      <circle cx="215" cy="170" r="60" fill="none" stroke="#D3D1C7" stroke-width="1" stroke-dasharray="4 3"/>
+      <!-- Chairs around (6) -->
+      <circle cx="215" cy="98"  r="12" fill="#fff" stroke="#888780" stroke-width="1.2"/>
+      <circle cx="270" cy="118" r="12" fill="#fff" stroke="#888780" stroke-width="1.2"/>
+      <circle cx="279" cy="190" r="12" fill="#fff" stroke="#888780" stroke-width="1.2"/>
+      <circle cx="232" cy="241" r="12" fill="#fff" stroke="#888780" stroke-width="1.2"/>
+      <circle cx="162" cy="241" r="12" fill="#fff" stroke="#888780" stroke-width="1.2"/>
+      <circle cx="145" cy="168" r="12" fill="#fff" stroke="#888780" stroke-width="1.2"/>
+      <text font-size="10" font-weight="500" fill="#444441" x="215" y="166" text-anchor="middle" font-family="var(--font-sans)">Mesa A</text>
+      <text font-size="8" fill="#888780" x="215" y="180" text-anchor="middle" font-family="var(--font-sans)">6 lugares</text>
+    </g>
+
+    <!-- Mesa B: arriba centro-derecha -->
+    <g id="mesaB" style="cursor:pointer" onmouseenter="showTip(event,'Mesa de trabajo B — 5-6 alumnos')" onmouseleave="hideTip()">
+      <circle cx="420" cy="170" r="66" fill="#F1EFE8" stroke="#2C2C2A" stroke-width="2"/>
+      <circle cx="420" cy="170" r="60" fill="none" stroke="#D3D1C7" stroke-width="1" stroke-dasharray="4 3"/>
+      <circle cx="420" cy="98"  r="12" fill="#fff" stroke="#888780" stroke-width="1.2"/>
+      <circle cx="475" cy="118" r="12" fill="#fff" stroke="#888780" stroke-width="1.2"/>
+      <circle cx="484" cy="190" r="12" fill="#fff" stroke="#888780" stroke-width="1.2"/>
+      <circle cx="437" cy="241" r="12" fill="#fff" stroke="#888780" stroke-width="1.2"/>
+      <circle cx="367" cy="241" r="12" fill="#fff" stroke="#888780" stroke-width="1.2"/>
+      <circle cx="350" cy="168" r="12" fill="#fff" stroke="#888780" stroke-width="1.2"/>
+      <text font-size="10" font-weight="500" fill="#444441" x="420" y="166" text-anchor="middle" font-family="var(--font-sans)">Mesa B</text>
+      <text font-size="8" fill="#888780" x="420" y="180" text-anchor="middle" font-family="var(--font-sans)">6 lugares</text>
+    </g>
+
+    <!-- Mesa C: abajo izquierda-centro -->
+    <g id="mesaC" style="cursor:pointer" onmouseenter="showTip(event,'Mesa de trabajo C — 5-6 alumnos')" onmouseleave="hideTip()">
+      <circle cx="295" cy="335" r="66" fill="#F1EFE8" stroke="#2C2C2A" stroke-width="2"/>
+      <circle cx="295" cy="335" r="60" fill="none" stroke="#D3D1C7" stroke-width="1" stroke-dasharray="4 3"/>
+      <circle cx="295" cy="263" r="12" fill="#fff" stroke="#888780" stroke-width="1.2"/>
+      <circle cx="350" cy="283" r="12" fill="#fff" stroke="#888780" stroke-width="1.2"/>
+      <circle cx="359" cy="355" r="12" fill="#fff" stroke="#888780" stroke-width="1.2"/>
+      <circle cx="312" cy="406" r="12" fill="#fff" stroke="#888780" stroke-width="1.2"/>
+      <circle cx="242" cy="406" r="12" fill="#fff" stroke="#888780" stroke-width="1.2"/>
+      <circle cx="225" cy="335" r="12" fill="#fff" stroke="#888780" stroke-width="1.2"/>
+      <text font-size="10" font-weight="500" fill="#444441" x="295" y="331" text-anchor="middle" font-family="var(--font-sans)">Mesa C</text>
+      <text font-size="8" fill="#888780" x="295" y="345" text-anchor="middle" font-family="var(--font-sans)">6 lugares</text>
+    </g>
+
+    <!-- Mesa D: abajo derecha -->
+    <g id="mesaD" style="cursor:pointer" onmouseenter="showTip(event,'Mesa de trabajo D — 5-6 alumnos')" onmouseleave="hideTip()">
+      <circle cx="520" cy="335" r="66" fill="#F1EFE8" stroke="#2C2C2A" stroke-width="2"/>
+      <circle cx="520" cy="335" r="60" fill="none" stroke="#D3D1C7" stroke-width="1" stroke-dasharray="4 3"/>
+      <circle cx="520" cy="263" r="12" fill="#fff" stroke="#888780" stroke-width="1.2"/>
+      <circle cx="575" cy="283" r="12" fill="#fff" stroke="#888780" stroke-width="1.2"/>
+      <circle cx="584" cy="355" r="12" fill="#fff" stroke="#888780" stroke-width="1.2"/>
+      <circle cx="537" cy="406" r="12" fill="#fff" stroke="#888780" stroke-width="1.2"/>
+      <circle cx="467" cy="406" r="12" fill="#fff" stroke="#888780" stroke-width="1.2"/>
+      <circle cx="450" cy="335" r="12" fill="#fff" stroke="#888780" stroke-width="1.2"/>
+      <text font-size="10" font-weight="500" fill="#444441" x="520" y="331" text-anchor="middle" font-family="var(--font-sans)">Mesa D</text>
+      <text font-size="8" fill="#888780" x="520" y="345" text-anchor="middle" font-family="var(--font-sans)">6 lugares</text>
+    </g>
+
+    <!-- ══ DIMENSION / ROOM LABEL ══ -->
+    <text font-size="9" fill="#B4B2A9" x="420" y="470" text-anchor="middle" font-family="var(--font-sans)">MAKERSPACE KOV</text>
+
+    <!-- Scale bar -->
+    <line x1="100" y1="455" x2="200" y2="455" stroke="#B4B2A9" stroke-width="1"/>
+    <line x1="100" y1="450" x2="100" y2="460" stroke="#B4B2A9" stroke-width="1"/>
+    <line x1="200" y1="450" x2="200" y2="460" stroke="#B4B2A9" stroke-width="1"/>
+    <text font-size="8" fill="#B4B2A9" x="150" y="470" text-anchor="middle" font-family="var(--font-sans)">Escala aprox.</text>
+  </svg>
+
+  <!-- Legend -->
+  <div class="legend">
+    <div class="li"><div class="lb" style="background:#F1EFE8;border:2px solid #2C2C2A;border-radius:50%"></div>Mesa de trabajo (6 lugares)</div>
+    <div class="li"><div class="lb" style="background:#3B6D11;"></div>Mueble tablets</div>
+    <div class="li"><div class="lb" style="background:#BA7517;"></div>Estante k'nex / legos / bloques / bee bots</div>
+    <div class="li"><div class="lb" style="background:#888780;"></div>Mueble bajo — manualidades</div>
+    <div class="li"><div class="lb" style="background:#8B5E3C;"></div>Escritorio maestra</div>
+    <div class="li"><div class="lb" style="background:#2C2C2A;"></div>Pantalla TV</div>
+    <div class="li"><div class="lb" style="background:#B5D4F4;border:1.5px solid #5BB3D4;"></div>Ventanas</div>
+  </div>
+</div>
+
+<div class="tip" id="tip"></div>
+
+<script>
+const tip = document.getElementById('tip');
+function showTip(e, text) {
+  tip.textContent = text;
+  tip.style.opacity = 1;
+  tip.style.left = (e.clientX + 12) + 'px';
+  tip.style.top  = (e.clientY - 28) + 'px';
+}
+function hideTip() { tip.style.opacity = 0; }
+document.addEventListener('mousemove', e => {
+  if (tip.style.opacity == 1) {
+    tip.style.left = (e.clientX + 12) + 'px';
+    tip.style.top  = (e.clientY - 28) + 'px';
+  }
+});
+</script>
+</body></html>

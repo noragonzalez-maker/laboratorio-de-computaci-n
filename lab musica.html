@@ -1,0 +1,349 @@
+
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8">
+<style>
+  body { font-family: var(--font-sans, sans-serif); background: transparent; margin: 0; padding: 0; }
+  .container { padding: 10px 4px; }
+  h2 { font-size: 13px; font-weight: 500; color: var(--color-text-primary); text-align: center; margin: 0 0 6px; }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 16px; justify-content: center; margin-bottom: 8px; }
+  .legend-item { display: flex; align-items: center; gap: 5px; font-size: 11px; color: var(--color-text-secondary); }
+  .leg-line { width: 26px; height: 3px; border-radius: 2px; }
+  .leg-elec { background: #E24B4A; }
+  .leg-red  { background: #378ADD; }
+  .leg-box  { width: 12px; height: 12px; border-radius: 3px; border: 1.5px solid currentColor; }
+  .leg-nb   { background: #FAC775; color: #BA7517; }
+  .leg-pc   { background: #B5D4F4; color: #185FA5; }
+  .leg-sw   { background: #C0DD97; color: #3B6D11; }
+  .leg-inst { background: #F4C0D1; color: #993556; }
+  .leg-scr  { background: #D3D1C7; color: #444441; }
+  .controls { display: flex; gap: 8px; justify-content: center; margin-bottom: 8px; flex-wrap: wrap; }
+  .btn { font-size: 11px; padding: 4px 14px; border-radius: 20px; border: 1.5px solid; cursor: pointer; font-weight: 500; transition: all .15s; background: transparent; }
+  .btn-elec { border-color: #E24B4A; color: #E24B4A; }
+  .btn-elec.active { background: #E24B4A; color: #fff; }
+  .btn-red  { border-color: #378ADD; color: #378ADD; }
+  .btn-red.active  { background: #378ADD; color: #fff; }
+  .btn-all  { border-color: var(--color-border-primary); color: var(--color-text-secondary); }
+  .btn-all.active  { background: var(--color-background-secondary); color: var(--color-text-primary); }
+  svg { display: block; width: 100%; }
+  .note { margin-top: 8px; padding: 8px 12px; background: var(--color-background-secondary); border-radius: 8px; font-size: 11px; color: var(--color-text-secondary); line-height: 1.7; }
+</style>
+</head><body>
+<div class="container">
+  <h2>Laboratorio de computación — cableado desde switch, sin pasar por puerta ni pizarrón</h2>
+  <div class="controls">
+    <button class="btn btn-all active" id="btn-all"  onclick="toggleView('all')">Todo</button>
+    <button class="btn btn-elec"       id="btn-elec" onclick="toggleView('elec')">Solo eléctrico</button>
+    <button class="btn btn-red"        id="btn-red"  onclick="toggleView('red')">Solo ethernet</button>
+  </div>
+  <div class="legend">
+    <div class="legend-item"><div class="leg-line leg-elec"></div>Eléctrico</div>
+    <div class="legend-item"><div class="leg-line leg-red"></div>Ethernet</div>
+    <div class="legend-item"><div class="leg-box leg-nb"></div>UPS/No-break</div>
+    <div class="legend-item"><div class="leg-box leg-pc"></div>PC</div>
+    <div class="legend-item"><div class="leg-box leg-sw"></div>Switch</div>
+    <div class="legend-item"><div class="leg-box leg-inst"></div>Instructor</div>
+    <div class="legend-item"><div class="leg-box leg-scr"></div>Pantalla</div>
+  </div>
+
+  <svg viewBox="0 0 700 620" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <marker id="ae" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+        <path d="M2 1L8 5L2 9" fill="none" stroke="#E24B4A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </marker>
+      <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+        <path d="M2 1L8 5L2 9" fill="none" stroke="#378ADD" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </marker>
+    </defs>
+
+    <!-- ══════════════════════════════════════════
+         CONTORNO DEL AULA
+    ══════════════════════════════════════════ -->
+    <!-- Paredes -->
+    <rect x="50" y="30" width="620" height="560" rx="0" fill="none" stroke="var(--color-border-primary)" stroke-width="3"/>
+
+    <!-- Puerta (pared izquierda, arriba) -->
+    <rect x="50" y="40" width="4" height="60" fill="var(--color-background-primary)" stroke="var(--color-border-primary)" stroke-width="1.5"/>
+    <path d="M54 40 Q94 40 94 80" fill="none" stroke="var(--color-border-secondary)" stroke-width="1" stroke-dasharray="3 2"/>
+    <text font-size="9" fill="var(--color-text-tertiary)" x="46" y="107" text-anchor="middle" font-family="var(--font-sans)">PUERTA</text>
+
+    <!-- Pizarrón (pared superior, centro) -->
+    <rect x="200" y="30" width="220" height="9" rx="2" fill="#888780" opacity=".7"/>
+    <text font-size="9" fill="var(--color-text-secondary)" x="310" y="50" text-anchor="middle" font-family="var(--font-sans)" font-weight="500">PIZARRÓN</text>
+
+    <!-- Pantalla sobre pizarrón -->
+    <rect x="260" y="52" width="100" height="22" rx="3" fill="#D3D1C7" stroke="#5F5E5A" stroke-width="1.2"/>
+    <text font-size="8" fill="#444441" x="310" y="67" text-anchor="middle" font-family="var(--font-sans)">PANTALLA</text>
+
+    <!-- Pasillo divisor -->
+    <line x1="420" y1="80" x2="420" y2="560" stroke="var(--color-border-tertiary)" stroke-width="1.5" stroke-dasharray="8 5"/>
+    <text font-size="8" fill="var(--color-text-tertiary)" x="426" y="580" font-family="var(--font-sans)">pasillo</text>
+
+    <!-- ══════════════════════════════════════════
+         SWITCH — esquina inferior izquierda
+    ══════════════════════════════════════════ -->
+    <rect x="56" y="550" width="66" height="34" rx="5" fill="#EAF3DE" stroke="#3B6D11" stroke-width="1.5"/>
+    <text font-size="9" font-weight="500" fill="#3B6D11" x="89" y="564" text-anchor="middle" font-family="var(--font-sans)">SWITCH</text>
+    <text font-size="8" fill="#639922" x="89" y="576" text-anchor="middle" font-family="var(--font-sans)">24 puertos</text>
+
+    <!-- ══════════════════════════════════════════
+         UPS PIZARRÓN + estación instructor + pantalla
+         (pared superior, lado derecho del pizarrón)
+    ══════════════════════════════════════════ -->
+    <!-- UPS pizarrón -->
+    <rect x="500" y="33" width="34" height="20" rx="3" fill="#FAC775" stroke="#BA7517" stroke-width="1.2"/>
+    <text font-size="7" fill="#BA7517" x="517" y="47" text-anchor="middle" font-family="var(--font-sans)">UPS-P</text>
+
+    <!-- Línea UPS → pantalla -->
+    <line x1="500" y1="43" x2="362" y2="63" stroke="#E24B4A" stroke-width="1.2" stroke-dasharray="3 2" marker-end="url(#ae)" opacity=".8"/>
+    <line x1="500" y1="43" x2="362" y2="63" stroke="#378ADD" stroke-width="1" stroke-dasharray="3 2" marker-end="url(#ar)" opacity=".6" transform="translate(0,4)"/>
+
+    <!-- Estación instructor (debajo del pizarrón, lado derecho) -->
+    <rect x="570" y="38" width="90" height="48" rx="5" fill="#FBEAF0" stroke="#993556" stroke-width="1.5"/>
+    <text font-size="9" font-weight="500" fill="#993556" x="615" y="54" text-anchor="middle" font-family="var(--font-sans)">INSTRUCTOR</text>
+    <rect x="578" y="58" width="22" height="14" rx="2" fill="#B5D4F4" stroke="#185FA5" stroke-width="1"/>
+    <text font-size="7" fill="#185FA5" x="589" y="69" text-anchor="middle" font-family="var(--font-sans)">PC</text>
+    <!-- cable UPS pizarrón → instructor (eléctrico) -->
+    <line x1="534" y1="43" x2="570" y2="55" stroke="#E24B4A" stroke-width="1.2" stroke-dasharray="3 2" marker-end="url(#ae)" opacity=".85"/>
+    <!-- cable ethernet → instructor -->
+    <line x1="534" y1="47" x2="570" y2="58" stroke="#378ADD" stroke-width="1" stroke-dasharray="3 2" marker-end="url(#ar)" opacity=".7"/>
+
+    <!-- ══════════════════════════════════════════
+         CABLEADO ELÉCTRICO (rojo)
+         Ruta: Switch → pared inferior → pared derecha → sube → derivaciones
+                     → pared izquierda baja → derivaciones lado izq
+    ══════════════════════════════════════════ -->
+    <g id="cables-elec">
+      <!-- Troncal pared INFERIOR: switch (x=89,y=550) → esquina inf-der (x=668,y=568) -->
+      <line x1="89"  y1="550" x2="89"  y2="568" stroke="#E24B4A" stroke-width="2.5" stroke-dasharray="7 3"/>
+      <line x1="89"  y1="568" x2="668" y2="568" stroke="#E24B4A" stroke-width="2.5" stroke-dasharray="7 3"/>
+
+      <!-- Troncal pared DERECHA: sube desde (668,568) hasta (668,38) -->
+      <line x1="668" y1="568" x2="668" y2="38"  stroke="#E24B4A" stroke-width="2.5" stroke-dasharray="7 3"/>
+
+      <!-- UPS pizarrón desde pared derecha-superior -->
+      <line x1="668" y1="44" x2="534" y2="44" stroke="#E24B4A" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#ae)"/>
+
+      <!-- DERIVACIONES PARED DERECHA → NB filas der -->
+      <!-- Fila 1 der: NB4 x=460, NB5 x=540 -->
+      <line x1="668" y1="110" x2="570" y2="110" stroke="#E24B4A" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#ae)"/>
+      <line x1="668" y1="118" x2="460" y2="118" stroke="#E24B4A" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#ae)"/>
+      <!-- Fila 2 der -->
+      <line x1="668" y1="248" x2="570" y2="248" stroke="#E24B4A" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#ae)"/>
+      <line x1="668" y1="256" x2="460" y2="256" stroke="#E24B4A" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#ae)"/>
+      <!-- Fila 3 der -->
+      <line x1="668" y1="388" x2="570" y2="388" stroke="#E24B4A" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#ae)"/>
+      <line x1="668" y1="396" x2="460" y2="396" stroke="#E24B4A" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#ae)"/>
+
+      <!-- Troncal pared IZQUIERDA: desde switch sube (x=56) pero solo hasta fila 3 inferior -->
+      <!-- Sube desde switch por pared izq hacia abajo de la puerta (y=110 en adelante) -->
+      <line x1="56" y1="550" x2="56" y2="115"  stroke="#E24B4A" stroke-width="2.5" stroke-dasharray="7 3"/>
+
+      <!-- DERIVACIONES PARED IZQ → NB filas izq -->
+      <!-- Fila 1 izq: NB1 x=80, NB2 x=160, NB3 x=240 -->
+      <line x1="56" y1="118" x2="80"  y2="118" stroke="#E24B4A" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#ae)"/>
+      <line x1="56" y1="110" x2="160" y2="110" stroke="#E24B4A" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#ae)"/>
+      <line x1="56" y1="102" x2="240" y2="102" stroke="#E24B4A" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#ae)"/>
+      <!-- Fila 2 izq -->
+      <line x1="56" y1="256" x2="80"  y2="256" stroke="#E24B4A" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#ae)"/>
+      <line x1="56" y1="248" x2="160" y2="248" stroke="#E24B4A" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#ae)"/>
+      <line x1="56" y1="240" x2="240" y2="240" stroke="#E24B4A" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#ae)"/>
+      <!-- Fila 3 izq -->
+      <line x1="56" y1="396" x2="80"  y2="396" stroke="#E24B4A" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#ae)"/>
+      <line x1="56" y1="388" x2="160" y2="388" stroke="#E24B4A" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#ae)"/>
+      <line x1="56" y1="380" x2="240" y2="380" stroke="#E24B4A" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#ae)"/>
+    </g>
+
+    <!-- ══════════════════════════════════════════
+         CABLEADO ETHERNET (azul) — paralelo al eléctrico, ligeramente interior
+    ══════════════════════════════════════════ -->
+    <g id="cables-red">
+      <!-- Troncal pared inferior (x=89,y=558) → (x=660,y=558) -->
+      <line x1="89"  y1="550" x2="89"  y2="558" stroke="#378ADD" stroke-width="2" stroke-dasharray="5 3"/>
+      <line x1="89"  y1="558" x2="660" y2="558" stroke="#378ADD" stroke-width="2" stroke-dasharray="5 3"/>
+
+      <!-- Troncal pared derecha: (660,558) → (660,36) -->
+      <line x1="660" y1="558" x2="660" y2="36"  stroke="#378ADD" stroke-width="2" stroke-dasharray="5 3"/>
+
+      <!-- Ethernet → UPS pizarrón -->
+      <line x1="660" y1="50" x2="534" y2="50" stroke="#378ADD" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#ar)"/>
+
+      <!-- DERIVACIONES DER → NB filas der -->
+      <!-- Fila 1 der -->
+      <line x1="660" y1="126" x2="570" y2="126" stroke="#378ADD" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#ar)"/>
+      <line x1="660" y1="134" x2="460" y2="134" stroke="#378ADD" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#ar)"/>
+      <!-- Fila 2 der -->
+      <line x1="660" y1="264" x2="570" y2="264" stroke="#378ADD" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#ar)"/>
+      <line x1="660" y1="272" x2="460" y2="272" stroke="#378ADD" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#ar)"/>
+      <!-- Fila 3 der -->
+      <line x1="660" y1="404" x2="570" y2="404" stroke="#378ADD" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#ar)"/>
+      <line x1="660" y1="412" x2="460" y2="412" stroke="#378ADD" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#ar)"/>
+
+      <!-- Troncal pared izq (x=64), desde switch, sólo por debajo de la puerta -->
+      <line x1="64"  y1="550" x2="64"  y2="115"  stroke="#378ADD" stroke-width="2" stroke-dasharray="5 3"/>
+
+      <!-- DERIVACIONES IZQ -->
+      <!-- Fila 1 izq -->
+      <line x1="64" y1="134" x2="80"  y2="134" stroke="#378ADD" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#ar)"/>
+      <line x1="64" y1="126" x2="160" y2="126" stroke="#378ADD" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#ar)"/>
+      <line x1="64" y1="118" x2="240" y2="118" stroke="#378ADD" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#ar)"/>
+      <!-- Fila 2 izq -->
+      <line x1="64" y1="272" x2="80"  y2="272" stroke="#378ADD" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#ar)"/>
+      <line x1="64" y1="264" x2="160" y2="264" stroke="#378ADD" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#ar)"/>
+      <line x1="64" y1="256" x2="240" y2="256" stroke="#378ADD" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#ar)"/>
+      <!-- Fila 3 izq -->
+      <line x1="64" y1="412" x2="80"  y2="412" stroke="#378ADD" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#ar)"/>
+      <line x1="64" y1="404" x2="160" y2="404" stroke="#378ADD" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#ar)"/>
+      <line x1="64" y1="396" x2="240" y2="396" stroke="#378ADD" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#ar)"/>
+    </g>
+
+    <!-- ══════════════════════════════════════════
+         ETIQUETAS DUCTOS EN PAREDES
+    ══════════════════════════════════════════ -->
+    <text font-size="7" fill="#E24B4A" x="576" y="572" text-anchor="middle" font-family="var(--font-sans)">ducto eléctrico</text>
+    <text font-size="7" fill="#378ADD" x="576" y="562" text-anchor="middle" font-family="var(--font-sans)">ducto ethernet</text>
+    <text font-size="7" fill="#E24B4A" x="672" y="300" text-anchor="middle" font-family="var(--font-sans)" transform="rotate(90,672,300)">ducto eléctrico</text>
+    <text font-size="7" fill="#378ADD" x="663" y="200" text-anchor="middle" font-family="var(--font-sans)" transform="rotate(90,663,200)">ducto ethernet</text>
+    <text font-size="7" fill="#E24B4A" x="48" y="320" text-anchor="middle" font-family="var(--font-sans)" transform="rotate(-90,48,320)">ducto eléctrico</text>
+    <text font-size="7" fill="#378ADD" x="57" y="320" text-anchor="middle" font-family="var(--font-sans)" transform="rotate(-90,57,320)">ducto ethernet</text>
+
+    <!-- ══════════════════════════════════════════
+         FILAS — LADO IZQUIERDO (5 PCs c/u)
+    ══════════════════════════════════════════ -->
+
+    <!-- FILA 1 IZQ -->
+    <text font-size="8" fill="var(--color-text-secondary)" x="230" y="84" text-anchor="middle" font-family="var(--font-sans)">FILA 1 izq. (5 PCs)</text>
+    <!-- NB1: PC1+PC2 -->
+    <rect x="80"  y="90" width="30" height="18" rx="3" fill="#FAC775" stroke="#BA7517" stroke-width="1"/>
+    <text font-size="7" fill="#BA7517" x="95"  y="103" text-anchor="middle" font-family="var(--font-sans)">UPS1</text>
+    <rect x="80"  y="114" width="28" height="16" rx="2" fill="#B5D4F4" stroke="#185FA5" stroke-width="1"/>
+    <text font-size="7" fill="#185FA5" x="94"  y="125" text-anchor="middle" font-family="var(--font-sans)">PC1</text>
+    <rect x="114" y="114" width="28" height="16" rx="2" fill="#B5D4F4" stroke="#185FA5" stroke-width="1"/>
+    <text font-size="7" fill="#185FA5" x="128" y="125" text-anchor="middle" font-family="var(--font-sans)">PC2</text>
+    <!-- NB2: PC3+PC4 -->
+    <rect x="160" y="90" width="30" height="18" rx="3" fill="#FAC775" stroke="#BA7517" stroke-width="1"/>
+    <text font-size="7" fill="#BA7517" x="175" y="103" text-anchor="middle" font-family="var(--font-sans)">UPS2</text>
+    <rect x="160" y="114" width="28" height="16" rx="2" fill="#B5D4F4" stroke="#185FA5" stroke-width="1"/>
+    <text font-size="7" fill="#185FA5" x="174" y="125" text-anchor="middle" font-family="var(--font-sans)">PC3</text>
+    <rect x="194" y="114" width="28" height="16" rx="2" fill="#B5D4F4" stroke="#185FA5" stroke-width="1"/>
+    <text font-size="7" fill="#185FA5" x="208" y="125" text-anchor="middle" font-family="var(--font-sans)">PC4</text>
+    <!-- NB3: PC5 solo -->
+    <rect x="240" y="90" width="30" height="18" rx="3" fill="#FAC775" stroke="#BA7517" stroke-width="1"/>
+    <text font-size="7" fill="#BA7517" x="255" y="103" text-anchor="middle" font-family="var(--font-sans)">UPS3</text>
+    <rect x="240" y="114" width="28" height="16" rx="2" fill="#B5D4F4" stroke="#185FA5" stroke-width="1"/>
+    <text font-size="7" fill="#185FA5" x="254" y="125" text-anchor="middle" font-family="var(--font-sans)">PC5</text>
+    <text font-size="7" fill="#BA7517" x="274" y="125" font-family="var(--font-sans)" font-style="italic">solo</text>
+
+    <!-- FILA 2 IZQ -->
+    <text font-size="8" fill="var(--color-text-secondary)" x="230" y="222" text-anchor="middle" font-family="var(--font-sans)">FILA 2 izq. (5 PCs)</text>
+    <rect x="80"  y="228" width="30" height="18" rx="3" fill="#FAC775" stroke="#BA7517" stroke-width="1"/>
+    <text font-size="7" fill="#BA7517" x="95"  y="241" text-anchor="middle" font-family="var(--font-sans)">UPS6</text>
+    <rect x="80"  y="252" width="28" height="16" rx="2" fill="#B5D4F4" stroke="#185FA5" stroke-width="1"/>
+    <text font-size="7" fill="#185FA5" x="94"  y="263" text-anchor="middle" font-family="var(--font-sans)">PC10</text>
+    <rect x="114" y="252" width="28" height="16" rx="2" fill="#B5D4F4" stroke="#185FA5" stroke-width="1"/>
+    <text font-size="7" fill="#185FA5" x="128" y="263" text-anchor="middle" font-family="var(--font-sans)">PC11</text>
+    <rect x="160" y="228" width="30" height="18" rx="3" fill="#FAC775" stroke="#BA7517" stroke-width="1"/>
+    <text font-size="7" fill="#BA7517" x="175" y="241" text-anchor="middle" font-family="var(--font-sans)">UPS7</text>
+    <rect x="160" y="252" width="28" height="16" rx="2" fill="#B5D4F4" stroke="#185FA5" stroke-width="1"/>
+    <text font-size="7" fill="#185FA5" x="174" y="263" text-anchor="middle" font-family="var(--font-sans)">PC12</text>
+    <rect x="194" y="252" width="28" height="16" rx="2" fill="#B5D4F4" stroke="#185FA5" stroke-width="1"/>
+    <text font-size="7" fill="#185FA5" x="208" y="263" text-anchor="middle" font-family="var(--font-sans)">PC13</text>
+    <rect x="240" y="228" width="30" height="18" rx="3" fill="#FAC775" stroke="#BA7517" stroke-width="1"/>
+    <text font-size="7" fill="#BA7517" x="255" y="241" text-anchor="middle" font-family="var(--font-sans)">UPS8</text>
+    <rect x="240" y="252" width="28" height="16" rx="2" fill="#B5D4F4" stroke="#185FA5" stroke-width="1"/>
+    <text font-size="7" fill="#185FA5" x="254" y="263" text-anchor="middle" font-family="var(--font-sans)">PC14</text>
+    <text font-size="7" fill="#BA7517" x="274" y="263" font-family="var(--font-sans)" font-style="italic">solo</text>
+
+    <!-- FILA 3 IZQ -->
+    <text font-size="8" fill="var(--color-text-secondary)" x="230" y="362" text-anchor="middle" font-family="var(--font-sans)">FILA 3 izq. (5 PCs)</text>
+    <rect x="80"  y="368" width="30" height="18" rx="3" fill="#FAC775" stroke="#BA7517" stroke-width="1"/>
+    <text font-size="7" fill="#BA7517" x="95"  y="381" text-anchor="middle" font-family="var(--font-sans)">UPS11</text>
+    <rect x="80"  y="392" width="28" height="16" rx="2" fill="#B5D4F4" stroke="#185FA5" stroke-width="1"/>
+    <text font-size="7" fill="#185FA5" x="94"  y="403" text-anchor="middle" font-family="var(--font-sans)">PC19</text>
+    <rect x="114" y="392" width="28" height="16" rx="2" fill="#B5D4F4" stroke="#185FA5" stroke-width="1"/>
+    <text font-size="7" fill="#185FA5" x="128" y="403" text-anchor="middle" font-family="var(--font-sans)">PC20</text>
+    <rect x="160" y="368" width="30" height="18" rx="3" fill="#FAC775" stroke="#BA7517" stroke-width="1"/>
+    <text font-size="7" fill="#BA7517" x="175" y="381" text-anchor="middle" font-family="var(--font-sans)">UPS12</text>
+    <rect x="160" y="392" width="28" height="16" rx="2" fill="#B5D4F4" stroke="#185FA5" stroke-width="1"/>
+    <text font-size="7" fill="#185FA5" x="174" y="403" text-anchor="middle" font-family="var(--font-sans)">PC21</text>
+    <rect x="194" y="392" width="28" height="16" rx="2" fill="#B5D4F4" stroke="#185FA5" stroke-width="1"/>
+    <text font-size="7" fill="#185FA5" x="208" y="403" text-anchor="middle" font-family="var(--font-sans)">PC22</text>
+    <rect x="240" y="368" width="30" height="18" rx="3" fill="#FAC775" stroke="#BA7517" stroke-width="1"/>
+    <text font-size="7" fill="#BA7517" x="255" y="381" text-anchor="middle" font-family="var(--font-sans)">UPS13</text>
+    <rect x="240" y="392" width="28" height="16" rx="2" fill="#B5D4F4" stroke="#185FA5" stroke-width="1"/>
+    <text font-size="7" fill="#185FA5" x="254" y="403" text-anchor="middle" font-family="var(--font-sans)">PC23</text>
+    <text font-size="7" fill="#BA7517" x="274" y="403" font-family="var(--font-sans)" font-style="italic">solo</text>
+
+    <!-- ══════════════════════════════════════════
+         FILAS — LADO DERECHO (4 PCs c/u)
+    ══════════════════════════════════════════ -->
+
+    <!-- FILA 1 DER -->
+    <text font-size="8" fill="var(--color-text-secondary)" x="560" y="84" text-anchor="middle" font-family="var(--font-sans)">FILA 1 der. (4 PCs)</text>
+    <rect x="460" y="90" width="30" height="18" rx="3" fill="#FAC775" stroke="#BA7517" stroke-width="1"/>
+    <text font-size="7" fill="#BA7517" x="475" y="103" text-anchor="middle" font-family="var(--font-sans)">UPS4</text>
+    <rect x="460" y="114" width="28" height="16" rx="2" fill="#B5D4F4" stroke="#185FA5" stroke-width="1"/>
+    <text font-size="7" fill="#185FA5" x="474" y="125" text-anchor="middle" font-family="var(--font-sans)">PC6</text>
+    <rect x="494" y="114" width="28" height="16" rx="2" fill="#B5D4F4" stroke="#185FA5" stroke-width="1"/>
+    <text font-size="7" fill="#185FA5" x="508" y="125" text-anchor="middle" font-family="var(--font-sans)">PC7</text>
+    <rect x="570" y="90" width="30" height="18" rx="3" fill="#FAC775" stroke="#BA7517" stroke-width="1"/>
+    <text font-size="7" fill="#BA7517" x="585" y="103" text-anchor="middle" font-family="var(--font-sans)">UPS5</text>
+    <rect x="570" y="114" width="28" height="16" rx="2" fill="#B5D4F4" stroke="#185FA5" stroke-width="1"/>
+    <text font-size="7" fill="#185FA5" x="584" y="125" text-anchor="middle" font-family="var(--font-sans)">PC8</text>
+    <rect x="604" y="114" width="28" height="16" rx="2" fill="#B5D4F4" stroke="#185FA5" stroke-width="1"/>
+    <text font-size="7" fill="#185FA5" x="618" y="125" text-anchor="middle" font-family="var(--font-sans)">PC9</text>
+
+    <!-- FILA 2 DER -->
+    <text font-size="8" fill="var(--color-text-secondary)" x="560" y="222" text-anchor="middle" font-family="var(--font-sans)">FILA 2 der. (4 PCs)</text>
+    <rect x="460" y="228" width="30" height="18" rx="3" fill="#FAC775" stroke="#BA7517" stroke-width="1"/>
+    <text font-size="7" fill="#BA7517" x="475" y="241" text-anchor="middle" font-family="var(--font-sans)">UPS9</text>
+    <rect x="460" y="252" width="28" height="16" rx="2" fill="#B5D4F4" stroke="#185FA5" stroke-width="1"/>
+    <text font-size="7" fill="#185FA5" x="474" y="263" text-anchor="middle" font-family="var(--font-sans)">PC15</text>
+    <rect x="494" y="252" width="28" height="16" rx="2" fill="#B5D4F4" stroke="#185FA5" stroke-width="1"/>
+    <text font-size="7" fill="#185FA5" x="508" y="263" text-anchor="middle" font-family="var(--font-sans)">PC16</text>
+    <rect x="570" y="228" width="30" height="18" rx="3" fill="#FAC775" stroke="#BA7517" stroke-width="1"/>
+    <text font-size="7" fill="#BA7517" x="585" y="241" text-anchor="middle" font-family="var(--font-sans)">UPS10</text>
+    <rect x="570" y="252" width="28" height="16" rx="2" fill="#B5D4F4" stroke="#185FA5" stroke-width="1"/>
+    <text font-size="7" fill="#185FA5" x="584" y="263" text-anchor="middle" font-family="var(--font-sans)">PC17</text>
+    <rect x="604" y="252" width="28" height="16" rx="2" fill="#B5D4F4" stroke="#185FA5" stroke-width="1"/>
+    <text font-size="7" fill="#185FA5" x="618" y="263" text-anchor="middle" font-family="var(--font-sans)">PC18</text>
+
+    <!-- FILA 3 DER -->
+    <text font-size="8" fill="var(--color-text-secondary)" x="560" y="362" text-anchor="middle" font-family="var(--font-sans)">FILA 3 der. (4 PCs)</text>
+    <rect x="460" y="368" width="30" height="18" rx="3" fill="#FAC775" stroke="#BA7517" stroke-width="1"/>
+    <text font-size="7" fill="#BA7517" x="475" y="381" text-anchor="middle" font-family="var(--font-sans)">UPS14</text>
+    <rect x="460" y="392" width="28" height="16" rx="2" fill="#B5D4F4" stroke="#185FA5" stroke-width="1"/>
+    <text font-size="7" fill="#185FA5" x="474" y="403" text-anchor="middle" font-family="var(--font-sans)">PC24</text>
+    <rect x="494" y="392" width="28" height="16" rx="2" fill="#B5D4F4" stroke="#185FA5" stroke-width="1"/>
+    <text font-size="7" fill="#185FA5" x="508" y="403" text-anchor="middle" font-family="var(--font-sans)">PC25</text>
+    <rect x="570" y="368" width="30" height="18" rx="3" fill="#FAC775" stroke="#BA7517" stroke-width="1"/>
+    <text font-size="7" fill="#BA7517" x="585" y="381" text-anchor="middle" font-family="var(--font-sans)">UPS15</text>
+    <rect x="570" y="392" width="28" height="16" rx="2" fill="#B5D4F4" stroke="#185FA5" stroke-width="1"/>
+    <text font-size="7" fill="#185FA5" x="584" y="403" text-anchor="middle" font-family="var(--font-sans)">PC26</text>
+    <rect x="604" y="392" width="28" height="16" rx="2" fill="#B5D4F4" stroke="#185FA5" stroke-width="1"/>
+    <text font-size="7" fill="#185FA5" x="618" y="403" text-anchor="middle" font-family="var(--font-sans)">PC27</text>
+
+  </svg>
+
+  <div class="note">
+    <strong style="color:var(--color-text-primary)">Ruteo final:</strong>
+    Ambos cableados nacen del switch (esquina inferior izquierda) →
+    recorren la <strong>pared inferior</strong> de extremo a extremo →
+    suben por la <strong>pared derecha</strong> alimentando el lado derecho y el UPS-Pizarrón →
+    también suben por la <strong>pared izquierda</strong> (debajo de la puerta) para el lado izquierdo.
+    La pared del pizarrón y la zona de la puerta quedan completamente libres de cableado.
+    <br><strong>UPS-Pizarrón</strong> alimenta: estación del instructor + pantalla sobre el pizarrón.
+    Total: 27 PCs · 15 UPS alumnos · 1 UPS pizarrón · 1 Switch · 1 PC instructor · 1 pantalla.
+  </div>
+</div>
+
+<script>
+function toggleView(mode) {
+  const elec = document.getElementById('cables-elec');
+  const red  = document.getElementById('cables-red');
+  ['btn-all','btn-elec','btn-red'].forEach(id => document.getElementById(id).classList.remove('active'));
+  if (mode === 'all')  { elec.style.opacity = 1;    red.style.opacity = 1;    document.getElementById('btn-all').classList.add('active'); }
+  if (mode === 'elec') { elec.style.opacity = 1;    red.style.opacity = 0.07; document.getElementById('btn-elec').classList.add('active'); }
+  if (mode === 'red')  { elec.style.opacity = 0.07; red.style.opacity = 1;    document.getElementById('btn-red').classList.add('active'); }
+}
+</script>
+</body></html>

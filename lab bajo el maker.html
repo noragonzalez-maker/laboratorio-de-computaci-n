@@ -1,0 +1,475 @@
+
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8">
+<style>
+  body{margin:0;padding:0;background:transparent;font-family:var(--font-sans,sans-serif);}
+  .wrap{padding:10px 2px 6px;}
+  h2{font-size:12px;font-weight:500;color:var(--color-text-primary);text-align:center;margin:0 0 4px;text-transform:uppercase;letter-spacing:.05em;}
+  .sub{font-size:9px;color:var(--color-text-tertiary);text-align:center;margin-bottom:8px;letter-spacing:.05em;}
+  svg{display:block;width:100%;}
+  .controls{display:flex;gap:8px;justify-content:center;margin-bottom:8px;flex-wrap:wrap;}
+  .btn{font-size:10px;padding:3px 12px;border-radius:20px;border:1.5px solid;cursor:pointer;font-weight:500;transition:all .15s;background:transparent;}
+  .btn-c{border-color:#D85A30;color:#D85A30;}.btn-c.on{background:#D85A30;color:#fff;}
+  .btn-e{border-color:#185FA5;color:#185FA5;}.btn-e.on{background:#185FA5;color:#fff;}
+  .btn-a{border-color:var(--color-border-primary);color:var(--color-text-secondary);}.btn-a.on{background:var(--color-background-secondary);color:var(--color-text-primary);}
+  .legend{display:flex;flex-wrap:wrap;gap:5px 16px;justify-content:center;margin-top:8px;}
+  .li{display:flex;align-items:center;gap:4px;font-size:10px;color:var(--color-text-secondary);}
+  .lb{width:22px;height:3px;border-radius:2px;flex-shrink:0;}
+  .ls{width:11px;height:11px;border-radius:2px;flex-shrink:0;}
+</style>
+</head><body>
+<div class="wrap">
+  <h2>Laboratorio de Computación — Cableado Coaxial y Eléctrico</h2>
+  <p class="sub">7.6 × 8 mts · Cableado pegado a las paredes · Sin cruzar puertas</p>
+
+  <div class="controls">
+    <button class="btn btn-a on" id="ba" onclick="toggle('all')">Todo</button>
+    <button class="btn btn-c"    id="bc" onclick="toggle('coax')">Solo coaxial</button>
+    <button class="btn btn-e"    id="be" onclick="toggle('elec')">Solo eléctrico</button>
+  </div>
+
+<svg viewBox="0 0 780 800" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <marker id="ac" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+    <path d="M2 1L8 5L2 9" fill="none" stroke="#D85A30" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </marker>
+  <marker id="ae" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+    <path d="M2 1L8 5L2 9" fill="none" stroke="#185FA5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </marker>
+</defs>
+
+<!-- ══════════════════════════════════════
+     ROOM OUTLINE  8×7.6 m → 680×646 px
+     Origin: x=50, y=50
+══════════════════════════════════════ -->
+<!-- Floor -->
+<rect x="50" y="50" width="680" height="700" fill="#F7F6F2"/>
+<!-- Walls -->
+<rect x="50" y="50" width="680" height="700" fill="none" stroke="#2C2C2A" stroke-width="6"/>
+
+<!-- Almacén — esquina superior derecha: 2.2 mts / 8 mts → ~187px wide, 130px tall approx -->
+<!-- Almacén ocupa desde x=543 hasta x=730, y=50 hasta y=185 -->
+<rect x="543" y="50" width="187" height="185" fill="#E8E5DC" stroke="#2C2C2A" stroke-width="3"/>
+<text font-size="13" font-weight="500" fill="#5F5E5A" x="636" y="138" text-anchor="middle" font-family="var(--font-sans)">ALMACÉN</text>
+<text font-size="9" fill="#888780" x="636" y="155" text-anchor="middle" font-family="var(--font-sans)">2.2 m</text>
+
+<!-- Puerta almacén (derecha del almacén interior) -->
+<rect x="695" y="185" width="35" height="5" fill="#F7F6F2" stroke="none"/>
+<path d="M695 185 Q695 220 730 220" fill="none" stroke="#888780" stroke-width="1" stroke-dasharray="4 3"/>
+<line x1="695" y1="185" x2="730" y2="185" stroke="#F7F6F2" stroke-width="6"/>
+<line x1="695" y1="185" x2="695" y2="220" stroke="#888780" stroke-width="1.5"/>
+
+<!-- Puerta principal — esquina inferior izquierda -->
+<rect x="50" y="680" width="5" height="70" fill="#F7F6F2" stroke="none"/>
+<path d="M50 680 Q105 680 105 735" fill="none" stroke="#888780" stroke-width="1" stroke-dasharray="4 3"/>
+<line x1="50" y1="680" x2="50" y2="750" stroke="#F7F6F2" stroke-width="6"/>
+<line x1="50" y1="680" x2="105" y2="680" stroke="#888780" stroke-width="1.5"/>
+
+<!-- Dimensions -->
+<line x1="50" y1="30" x2="730" y2="30" stroke="#B4B2A9" stroke-width="1"/>
+<line x1="50" y1="26" x2="50" y2="34" stroke="#B4B2A9" stroke-width="1"/>
+<line x1="730" y1="26" x2="730" y2="34" stroke="#B4B2A9" stroke-width="1"/>
+<text font-size="10" fill="#888780" x="390" y="24" text-anchor="middle" font-family="var(--font-sans)">8 mts</text>
+
+<line x1="30" y1="50" x2="30" y2="750" stroke="#B4B2A9" stroke-width="1"/>
+<line x1="26" y1="50" x2="34" y2="50" stroke="#B4B2A9" stroke-width="1"/>
+<line x1="26" y1="750" x2="34" y2="750" stroke="#B4B2A9" stroke-width="1"/>
+<text font-size="10" fill="#888780" x="24" y="410" text-anchor="middle" font-family="var(--font-sans)" transform="rotate(-90,24,410)">7.6 mts</text>
+
+<!-- ══════════════════════════════════════
+     HELPER: PC + NB + silla  (a function via <use>)
+══════════════════════════════════════ -->
+<!-- We'll draw them directly positioned -->
+
+<!-- ══════════════════════════════════════
+     PARED SUPERIOR — 6 PCs desde x≈130 hasta x≈500, pegados a pared y=50
+     Mesas: cada PC ocupa ~58px, separación ~10px
+     PCs en y=50..110 (mesa), silla abajo
+     NB por cada 2: NB1(PC1+PC2), NB2(PC3+PC4), NB3(PC5+PC6)
+══════════════════════════════════════ -->
+
+<!-- Fila superior: mesas pegadas a pared top -->
+<!-- Mesa continua: x=90..505, y=56..96 -->
+<rect x="90" y="56" width="415" height="40" rx="3" fill="#C08040" stroke="#8B5A28" stroke-width="1.2"/>
+
+<!-- PCs superiores: 6 PCs en x = 100,165,230,295,360,425 -->
+<!-- PC su1 -->
+<rect x="102" y="60" width="30" height="26" rx="2" fill="#2C2C2A" stroke="#444441" stroke-width="1"/>
+<rect x="106" y="62" width="22" height="18" rx="1" fill="#444441"/>
+<circle cx="117" cy="92" r="8" fill="none" stroke="#888780" stroke-width="1.2" stroke-dasharray="3 2"/>
+
+<!-- PC su2 -->
+<rect x="162" y="60" width="30" height="26" rx="2" fill="#2C2C2A" stroke="#444441" stroke-width="1"/>
+<rect x="166" y="62" width="22" height="18" rx="1" fill="#444441"/>
+<circle cx="177" cy="92" r="8" fill="none" stroke="#888780" stroke-width="1.2" stroke-dasharray="3 2"/>
+
+<!-- PC su3 -->
+<rect x="222" y="60" width="30" height="26" rx="2" fill="#2C2C2A" stroke="#444441" stroke-width="1"/>
+<rect x="226" y="62" width="22" height="18" rx="1" fill="#444441"/>
+<circle cx="237" cy="92" r="8" fill="none" stroke="#888780" stroke-width="1.2" stroke-dasharray="3 2"/>
+
+<!-- PC su4 -->
+<rect x="282" y="60" width="30" height="26" rx="2" fill="#2C2C2A" stroke="#444441" stroke-width="1"/>
+<rect x="286" y="62" width="22" height="18" rx="1" fill="#444441"/>
+<circle cx="297" cy="92" r="8" fill="none" stroke="#888780" stroke-width="1.2" stroke-dasharray="3 2"/>
+
+<!-- PC su5 -->
+<rect x="342" y="60" width="30" height="26" rx="2" fill="#2C2C2A" stroke="#444441" stroke-width="1"/>
+<rect x="346" y="62" width="22" height="18" rx="1" fill="#444441"/>
+<circle cx="357" cy="92" r="8" fill="none" stroke="#888780" stroke-width="1.2" stroke-dasharray="3 2"/>
+
+<!-- PC su6 -->
+<rect x="402" y="60" width="30" height="26" rx="2" fill="#2C2C2A" stroke="#444441" stroke-width="1"/>
+<rect x="406" y="62" width="22" height="18" rx="1" fill="#444441"/>
+<circle cx="417" cy="92" r="8" fill="none" stroke="#888780" stroke-width="1.2" stroke-dasharray="3 2"/>
+
+<!-- NB superiores (debajo de la mesa, sobre la pared) -->
+<!-- NB-S1: PC su1+su2 -->
+<rect x="100" y="97" width="44" height="13" rx="2" fill="#FAC775" stroke="#BA7517" stroke-width="1"/>
+<text font-size="6" fill="#BA7517" x="122" y="107" text-anchor="middle" font-family="var(--font-sans)">UPS1</text>
+<!-- NB-S2: PC su3+su4 -->
+<rect x="220" y="97" width="44" height="13" rx="2" fill="#FAC775" stroke="#BA7517" stroke-width="1"/>
+<text font-size="6" fill="#BA7517" x="242" y="107" text-anchor="middle" font-family="var(--font-sans)">UPS2</text>
+<!-- NB-S3: PC su5+su6 -->
+<rect x="340" y="97" width="44" height="13" rx="2" fill="#FAC775" stroke="#BA7517" stroke-width="1"/>
+<text font-size="6" fill="#BA7517" x="362" y="107" text-anchor="middle" font-family="var(--font-sans)">UPS3</text>
+
+<!-- Fila central descendente (partición almacén, x=505..545, y=56..310) -->
+<!-- 4 PCs verticales mirando hacia la izquierda -->
+<rect x="505" y="56" width="38" height="260" rx="3" fill="#C08040" stroke="#8B5A28" stroke-width="1.2"/>
+<!-- PC c1 -->
+<rect x="510" y="68" width="26" height="30" rx="2" fill="#2C2C2A" stroke="#444441" stroke-width="1" transform="rotate(90,523,83)"/>
+<rect x="514" y="72" width="18" height="22" rx="1" fill="#444441" transform="rotate(90,523,83)"/>
+<circle cx="490" cy="84" r="8" fill="none" stroke="#888780" stroke-width="1.2" stroke-dasharray="3 2"/>
+<!-- PC c2 -->
+<rect x="510" y="128" width="26" height="30" rx="2" fill="#2C2C2A" stroke="#444441" stroke-width="1" transform="rotate(90,523,143)"/>
+<rect x="514" y="132" width="18" height="22" rx="1" fill="#444441" transform="rotate(90,523,143)"/>
+<circle cx="490" cy="144" r="8" fill="none" stroke="#888780" stroke-width="1.2" stroke-dasharray="3 2"/>
+<!-- PC c3 -->
+<rect x="510" y="188" width="26" height="30" rx="2" fill="#2C2C2A" stroke="#444441" stroke-width="1" transform="rotate(90,523,203)"/>
+<rect x="514" y="192" width="18" height="22" rx="1" fill="#444441" transform="rotate(90,523,203)"/>
+<circle cx="490" cy="204" r="8" fill="none" stroke="#888780" stroke-width="1.2" stroke-dasharray="3 2"/>
+<!-- PC c4 -->
+<rect x="510" y="248" width="26" height="30" rx="2" fill="#2C2C2A" stroke="#444441" stroke-width="1" transform="rotate(90,523,263)"/>
+<rect x="514" y="252" width="18" height="22" rx="1" fill="#444441" transform="rotate(90,523,263)"/>
+<circle cx="490" cy="264" r="8" fill="none" stroke="#888780" stroke-width="1.2" stroke-dasharray="3 2"/>
+
+<!-- NB columna central -->
+<rect x="473" y="76" width="13" height="28" rx="2" fill="#FAC775" stroke="#BA7517" stroke-width="1"/>
+<text font-size="5.5" fill="#BA7517" x="479" y="91" text-anchor="middle" font-family="var(--font-sans)" transform="rotate(-90,479,91)">UPS4</text>
+<rect x="473" y="196" width="13" height="28" rx="2" fill="#FAC775" stroke="#BA7517" stroke-width="1"/>
+<text font-size="5.5" fill="#BA7517" x="479" y="211" text-anchor="middle" font-family="var(--font-sans)" transform="rotate(-90,479,211)">UPS5</text>
+
+<!-- Fila horizontal bajo almacén: 4 PCs, pared y=235, desde x=543 hasta x=730 -->
+<rect x="543" y="235" width="187" height="38" rx="3" fill="#C08040" stroke="#8B5A28" stroke-width="1.2"/>
+<!-- PC h1..h4 -->
+<rect x="552" y="239" width="26" height="24" rx="2" fill="#2C2C2A" stroke="#444441" stroke-width="1"/>
+<rect x="555" y="241" width="18" height="16" rx="1" fill="#444441"/>
+<circle cx="565" cy="280" r="8" fill="none" stroke="#888780" stroke-width="1.2" stroke-dasharray="3 2"/>
+
+<rect x="598" y="239" width="26" height="24" rx="2" fill="#2C2C2A" stroke="#444441" stroke-width="1"/>
+<rect x="601" y="241" width="18" height="16" rx="1" fill="#444441"/>
+<circle cx="611" cy="280" r="8" fill="none" stroke="#888780" stroke-width="1.2" stroke-dasharray="3 2"/>
+
+<rect x="644" y="239" width="26" height="24" rx="2" fill="#2C2C2A" stroke="#444441" stroke-width="1"/>
+<rect x="647" y="241" width="18" height="16" rx="1" fill="#444441"/>
+<circle cx="657" cy="280" r="8" fill="none" stroke="#888780" stroke-width="1.2" stroke-dasharray="3 2"/>
+
+<rect x="690" y="239" width="26" height="24" rx="2" fill="#2C2C2A" stroke="#444441" stroke-width="1"/>
+<rect x="693" y="241" width="18" height="16" rx="1" fill="#444441"/>
+<circle cx="703" cy="280" r="8" fill="none" stroke="#888780" stroke-width="1.2" stroke-dasharray="3 2"/>
+
+<!-- NB fila horizontal bajo almacén -->
+<rect x="548" y="272" width="40" height="11" rx="2" fill="#FAC775" stroke="#BA7517" stroke-width="1"/>
+<text font-size="5.5" fill="#BA7517" x="568" y="281" text-anchor="middle" font-family="var(--font-sans)">UPS6</text>
+<rect x="640" y="272" width="40" height="11" rx="2" fill="#FAC775" stroke="#BA7517" stroke-width="1"/>
+<text font-size="5.5" fill="#BA7517" x="660" y="281" text-anchor="middle" font-family="var(--font-sans)">UPS7</text>
+
+<!-- ══════════════════════════════════════
+     PARED IZQUIERDA — 10 PCs verticales
+     Mesa: x=56..96, y=120..700
+     PCs en y= 130,195,260,325,390,455,520,585,640 (aprox)
+══════════════════════════════════════ -->
+<rect x="56" y="120" width="38" height="560" rx="3" fill="#C08040" stroke="#8B5A28" stroke-width="1.2"/>
+
+<!-- 10 PCs pared izquierda, separadas ~55px -->
+<!-- PC i1 -->
+<rect x="60" y="130" width="26" height="30" rx="2" fill="#2C2C2A" stroke="#444441" stroke-width="1" transform="rotate(-90,73,145)"/>
+<rect x="64" y="134" width="18" height="22" rx="1" fill="#444441" transform="rotate(-90,73,145)"/>
+<circle cx="104" cy="145" r="8" fill="none" stroke="#888780" stroke-width="1.2" stroke-dasharray="3 2"/>
+<!-- PC i2 -->
+<rect x="60" y="185" width="26" height="30" rx="2" fill="#2C2C2A" stroke="#444441" stroke-width="1" transform="rotate(-90,73,200)"/>
+<rect x="64" y="189" width="18" height="22" rx="1" fill="#444441" transform="rotate(-90,73,200)"/>
+<circle cx="104" cy="200" r="8" fill="none" stroke="#888780" stroke-width="1.2" stroke-dasharray="3 2"/>
+<!-- PC i3 -->
+<rect x="60" y="240" width="26" height="30" rx="2" fill="#2C2C2A" stroke="#444441" stroke-width="1" transform="rotate(-90,73,255)"/>
+<rect x="64" y="244" width="18" height="22" rx="1" fill="#444441" transform="rotate(-90,73,255)"/>
+<circle cx="104" cy="255" r="8" fill="none" stroke="#888780" stroke-width="1.2" stroke-dasharray="3 2"/>
+<!-- PC i4 -->
+<rect x="60" y="295" width="26" height="30" rx="2" fill="#2C2C2A" stroke="#444441" stroke-width="1" transform="rotate(-90,73,310)"/>
+<rect x="64" y="299" width="18" height="22" rx="1" fill="#444441" transform="rotate(-90,73,310)"/>
+<circle cx="104" cy="310" r="8" fill="none" stroke="#888780" stroke-width="1.2" stroke-dasharray="3 2"/>
+<!-- PC i5 -->
+<rect x="60" y="350" width="26" height="30" rx="2" fill="#2C2C2A" stroke="#444441" stroke-width="1" transform="rotate(-90,73,365)"/>
+<rect x="64" y="354" width="18" height="22" rx="1" fill="#444441" transform="rotate(-90,73,365)"/>
+<circle cx="104" cy="365" r="8" fill="none" stroke="#888780" stroke-width="1.2" stroke-dasharray="3 2"/>
+<!-- PC i6 -->
+<rect x="60" y="405" width="26" height="30" rx="2" fill="#2C2C2A" stroke="#444441" stroke-width="1" transform="rotate(-90,73,420)"/>
+<rect x="64" y="409" width="18" height="22" rx="1" fill="#444441" transform="rotate(-90,73,420)"/>
+<circle cx="104" cy="420" r="8" fill="none" stroke="#888780" stroke-width="1.2" stroke-dasharray="3 2"/>
+<!-- PC i7 -->
+<rect x="60" y="460" width="26" height="30" rx="2" fill="#2C2C2A" stroke="#444441" stroke-width="1" transform="rotate(-90,73,475)"/>
+<rect x="64" y="464" width="18" height="22" rx="1" fill="#444441" transform="rotate(-90,73,475)"/>
+<circle cx="104" cy="475" r="8" fill="none" stroke="#888780" stroke-width="1.2" stroke-dasharray="3 2"/>
+<!-- PC i8 -->
+<rect x="60" y="515" width="26" height="30" rx="2" fill="#2C2C2A" stroke="#444441" stroke-width="1" transform="rotate(-90,73,530)"/>
+<rect x="64" y="519" width="18" height="22" rx="1" fill="#444441" transform="rotate(-90,73,530)"/>
+<circle cx="104" cy="530" r="8" fill="none" stroke="#888780" stroke-width="1.2" stroke-dasharray="3 2"/>
+<!-- PC i9 -->
+<rect x="60" y="570" width="26" height="30" rx="2" fill="#2C2C2A" stroke="#444441" stroke-width="1" transform="rotate(-90,73,585)"/>
+<rect x="64" y="574" width="18" height="22" rx="1" fill="#444441" transform="rotate(-90,73,585)"/>
+<circle cx="104" cy="585" r="8" fill="none" stroke="#888780" stroke-width="1.2" stroke-dasharray="3 2"/>
+<!-- PC i10 -->
+<rect x="60" y="625" width="26" height="30" rx="2" fill="#2C2C2A" stroke="#444441" stroke-width="1" transform="rotate(-90,73,640)"/>
+<rect x="64" y="629" width="18" height="22" rx="1" fill="#444441" transform="rotate(-90,73,640)"/>
+<circle cx="104" cy="640" r="8" fill="none" stroke="#888780" stroke-width="1.2" stroke-dasharray="3 2"/>
+
+<!-- NB pared izquierda (al lado derecho de la mesa, hacia dentro) -->
+<rect x="97" y="130" width="12" height="30" rx="2" fill="#FAC775" stroke="#BA7517" stroke-width="1"/>
+<text font-size="5" fill="#BA7517" x="103" y="147" text-anchor="middle" font-family="var(--font-sans)" transform="rotate(90,103,147)">UPS8</text>
+<rect x="97" y="240" width="12" height="30" rx="2" fill="#FAC775" stroke="#BA7517" stroke-width="1"/>
+<text font-size="5" fill="#BA7517" x="103" y="257" text-anchor="middle" font-family="var(--font-sans)" transform="rotate(90,103,257)">UPS9</text>
+<rect x="97" y="350" width="12" height="30" rx="2" fill="#FAC775" stroke="#BA7517" stroke-width="1"/>
+<text font-size="5" fill="#BA7517" x="103" y="367" text-anchor="middle" font-family="var(--font-sans)" transform="rotate(90,103,367)">UPS10</text>
+<rect x="97" y="460" width="12" height="30" rx="2" fill="#FAC775" stroke="#BA7517" stroke-width="1"/>
+<text font-size="5" fill="#BA7517" x="103" y="477" text-anchor="middle" font-family="var(--font-sans)" transform="rotate(90,103,477)">UPS11</text>
+<rect x="97" y="570" width="12" height="30" rx="2" fill="#FAC775" stroke="#BA7517" stroke-width="1"/>
+<text font-size="5" fill="#BA7517" x="103" y="587" text-anchor="middle" font-family="var(--font-sans)" transform="rotate(90,103,587)">UPS12</text>
+
+<!-- ══════════════════════════════════════
+     PARED DERECHA — 5 PCs verticales
+     Mesa: x=694..730, y=310..700
+══════════════════════════════════════ -->
+<rect x="694" y="310" width="36" height="390" rx="3" fill="#C08040" stroke="#8B5A28" stroke-width="1.2"/>
+
+<!-- PC d1..d5 mirando izquierda -->
+<rect x="696" y="320" width="26" height="28" rx="2" fill="#2C2C2A" stroke="#444441" stroke-width="1" transform="rotate(90,709,334)"/>
+<rect x="700" y="324" width="18" height="20" rx="1" fill="#444441" transform="rotate(90,709,334)"/>
+<circle cx="684" cy="334" r="8" fill="none" stroke="#888780" stroke-width="1.2" stroke-dasharray="3 2"/>
+
+<rect x="696" y="388" width="26" height="28" rx="2" fill="#2C2C2A" stroke="#444441" stroke-width="1" transform="rotate(90,709,402)"/>
+<rect x="700" y="392" width="18" height="20" rx="1" fill="#444441" transform="rotate(90,709,402)"/>
+<circle cx="684" cy="402" r="8" fill="none" stroke="#888780" stroke-width="1.2" stroke-dasharray="3 2"/>
+
+<rect x="696" y="456" width="26" height="28" rx="2" fill="#2C2C2A" stroke="#444441" stroke-width="1" transform="rotate(90,709,470)"/>
+<rect x="700" y="460" width="18" height="20" rx="1" fill="#444441" transform="rotate(90,709,470)"/>
+<circle cx="684" cy="470" r="8" fill="none" stroke="#888780" stroke-width="1.2" stroke-dasharray="3 2"/>
+
+<rect x="696" y="524" width="26" height="28" rx="2" fill="#2C2C2A" stroke="#444441" stroke-width="1" transform="rotate(90,709,538)"/>
+<rect x="700" y="528" width="18" height="20" rx="1" fill="#444441" transform="rotate(90,709,538)"/>
+<circle cx="684" cy="538" r="8" fill="none" stroke="#888780" stroke-width="1.2" stroke-dasharray="3 2"/>
+
+<rect x="696" y="592" width="26" height="28" rx="2" fill="#2C2C2A" stroke="#444441" stroke-width="1" transform="rotate(90,709,606)"/>
+<rect x="700" y="596" width="18" height="20" rx="1" fill="#444441" transform="rotate(90,709,606)"/>
+<circle cx="684" cy="606" r="8" fill="none" stroke="#888780" stroke-width="1.2" stroke-dasharray="3 2"/>
+
+<!-- NB pared derecha -->
+<rect x="676" y="320" width="11" height="28" rx="2" fill="#FAC775" stroke="#BA7517" stroke-width="1"/>
+<text font-size="5" fill="#BA7517" x="682" y="336" text-anchor="middle" font-family="var(--font-sans)" transform="rotate(90,682,336)">UPS13</text>
+<rect x="676" y="456" width="11" height="28" rx="2" fill="#FAC775" stroke="#BA7517" stroke-width="1"/>
+<text font-size="5" fill="#BA7517" x="682" y="471" text-anchor="middle" font-family="var(--font-sans)" transform="rotate(90,682,471)">UPS14</text>
+<rect x="676" y="592" width="11" height="28" rx="2" fill="#FAC775" stroke="#BA7517" stroke-width="1"/>
+<text font-size="5" fill="#BA7517" x="682" y="607" text-anchor="middle" font-family="var(--font-sans)" transform="rotate(90,682,607)">UPS15</text>
+
+<!-- ══════════════════════════════════════
+     ESCRITORIO + TV — centro inferior
+══════════════════════════════════════ -->
+<!-- TV / Pantalla -->
+<rect x="280" y="738" width="120" height="12" rx="2" fill="#2C2C2A" stroke="#444441" stroke-width="1"/>
+<text font-size="7" fill="#F7F6F2" x="340" y="748" text-anchor="middle" font-family="var(--font-sans)">TV</text>
+
+<!-- Escritorio -->
+<rect x="340" y="700" width="90" height="60" rx="4" fill="#C08040" stroke="#8B5A28" stroke-width="1.5"/>
+<text font-size="8" font-weight="500" fill="#FAEEDA" x="385" y="728" text-anchor="middle" font-family="var(--font-sans)">MAESTRA</text>
+<!-- PC escritorio -->
+<rect x="352" y="706" width="20" height="18" rx="2" fill="#2C2C2A" stroke="#444441" stroke-width="1"/>
+<rect x="355" y="708" width="14" height="12" rx="1" fill="#444441"/>
+<!-- Silla -->
+<circle cx="385" cy="775" r="14" fill="none" stroke="#888780" stroke-width="1.2" stroke-dasharray="4 3"/>
+
+<!-- NB escritorio (comparte con TV) -->
+<rect x="304" y="720" width="34" height="14" rx="2" fill="#FAC775" stroke="#BA7517" stroke-width="1.5"/>
+<text font-size="6.5" fill="#BA7517" x="321" y="731" text-anchor="middle" font-family="var(--font-sans)">UPS16</text>
+<text font-size="5.5" fill="#BA7517" x="321" y="740" text-anchor="middle" font-family="var(--font-sans)">PC+TV</text>
+
+<!-- ══════════════════════════════════════
+     CABLEADO COAXIAL (naranja/coral)
+     Serie: pared izq → esquina sup izq → pared sup →
+     columna central → fila horizontal → pared der →
+     esquina inf der → hasta escritorio
+     RUTA: sigue paredes, no cruza puerta almacén
+══════════════════════════════════════ -->
+<g id="g-coax">
+
+<!-- Troncal coaxial pared izquierda (x=58, desde y=120 hasta y=665) -->
+<line x1="58" y1="120" x2="58" y2="665" stroke="#D85A30" stroke-width="2.5" stroke-dasharray="8 3"/>
+
+<!-- Esquina inf izq → va por pared inferior hasta escritorio (sin cruzar puerta, ya que puerta está en inf izq diagonal) -->
+<!-- La puerta principal está en esquina inf izq → el cable viene desde y=665 baja a y=752 pero la puerta está entre y=680..750 -->
+<!-- ENTONCES: el coaxial sube por pared izq hasta esquina sup izq (y=52), cruza superior, baja por columna, fila horizontal, pared der, y llega al escritorio por pared inferior derecha -->
+
+<!-- Troncal pared izquierda sube hasta esquina sup (y=56) -->
+<line x1="58" y1="120" x2="58" y2="58" stroke="#D85A30" stroke-width="2.5" stroke-dasharray="8 3"/>
+
+<!-- Pared superior: de x=58 a x=503 (inicio columna) -->
+<line x1="58" y1="58" x2="503" y2="58" stroke="#D85A30" stroke-width="2.5" stroke-dasharray="8 3" marker-end="url(#ac)"/>
+
+<!-- Baja por columna izquierda del almacén (x=503, de y=58 a y=310) pero sin cruzar puerta almacén (puerta en y=185..220 en x=695) — columna en x=503 ok -->
+<line x1="503" y1="58" x2="503" y2="310" stroke="#D85A30" stroke-width="2.5" stroke-dasharray="8 3" marker-end="url(#ac)"/>
+
+<!-- Pared inferior del almacén (y=235) de x=503 a x=730: PERO la puerta del almacén está en x=695..730, y=185..235 — el cable va a y=237 que está debajo de la puerta → OK -->
+<line x1="503" y1="237" x2="730" y2="237" stroke="#D85A30" stroke-width="2.5" stroke-dasharray="8 3" marker-end="url(#ac)"/>
+
+<!-- Baja por pared derecha de x=730, desde y=237 hasta y=752 -->
+<line x1="728" y1="237" x2="728" y2="752" stroke="#D85A30" stroke-width="2.5" stroke-dasharray="8 3" marker-end="url(#ac)"/>
+
+<!-- Pared inferior de der a escritorio: y=752, de x=728 hasta x=338 -->
+<line x1="728" y1="752" x2="338" y2="752" stroke="#D85A30" stroke-width="2.5" stroke-dasharray="8 3" marker-end="url(#ac)"/>
+
+<!-- Derivaciones coaxiales a cada PC (pequeñas líneas perpendiculares) -->
+<!-- Pared superior: derivaciones bajando a las mesas -->
+<line x1="117" y1="58" x2="117" y2="97" stroke="#D85A30" stroke-width="1.2"/>
+<line x1="177" y1="58" x2="177" y2="97" stroke="#D85A30" stroke-width="1.2"/>
+<line x1="237" y1="58" x2="237" y2="97" stroke="#D85A30" stroke-width="1.2"/>
+<line x1="297" y1="58" x2="297" y2="97" stroke="#D85A30" stroke-width="1.2"/>
+<line x1="357" y1="58" x2="357" y2="97" stroke="#D85A30" stroke-width="1.2"/>
+<line x1="417" y1="58" x2="417" y2="97" stroke="#D85A30" stroke-width="1.2"/>
+
+<!-- Pared izquierda: derivaciones a la derecha -->
+<line x1="58" y1="145" x2="97" y2="145" stroke="#D85A30" stroke-width="1.2"/>
+<line x1="58" y1="200" x2="97" y2="200" stroke="#D85A30" stroke-width="1.2"/>
+<line x1="58" y1="255" x2="97" y2="255" stroke="#D85A30" stroke-width="1.2"/>
+<line x1="58" y1="310" x2="97" y2="310" stroke="#D85A30" stroke-width="1.2"/>
+<line x1="58" y1="365" x2="97" y2="365" stroke="#D85A30" stroke-width="1.2"/>
+<line x1="58" y1="420" x2="97" y2="420" stroke="#D85A30" stroke-width="1.2"/>
+<line x1="58" y1="475" x2="97" y2="475" stroke="#D85A30" stroke-width="1.2"/>
+<line x1="58" y1="530" x2="97" y2="530" stroke="#D85A30" stroke-width="1.2"/>
+<line x1="58" y1="585" x2="97" y2="585" stroke="#D85A30" stroke-width="1.2"/>
+<line x1="58" y1="640" x2="97" y2="640" stroke="#D85A30" stroke-width="1.2"/>
+
+<!-- Columna central: derivaciones a la izquierda -->
+<line x1="503" y1="84" x2="473" y2="84" stroke="#D85A30" stroke-width="1.2"/>
+<line x1="503" y1="144" x2="473" y2="144" stroke="#D85A30" stroke-width="1.2"/>
+<line x1="503" y1="204" x2="473" y2="204" stroke="#D85A30" stroke-width="1.2"/>
+<line x1="503" y1="264" x2="473" y2="264" stroke="#D85A30" stroke-width="1.2"/>
+
+<!-- Fila horizontal bajo almacén: derivaciones bajando -->
+<line x1="565" y1="237" x2="565" y2="273" stroke="#D85A30" stroke-width="1.2"/>
+<line x1="611" y1="237" x2="611" y2="273" stroke="#D85A30" stroke-width="1.2"/>
+<line x1="657" y1="237" x2="657" y2="273" stroke="#D85A30" stroke-width="1.2"/>
+<line x1="703" y1="237" x2="703" y2="273" stroke="#D85A30" stroke-width="1.2"/>
+
+<!-- Pared derecha: derivaciones a la izquierda -->
+<line x1="728" y1="334" x2="693" y2="334" stroke="#D85A30" stroke-width="1.2"/>
+<line x1="728" y1="402" x2="693" y2="402" stroke="#D85A30" stroke-width="1.2"/>
+<line x1="728" y1="470" x2="693" y2="470" stroke="#D85A30" stroke-width="1.2"/>
+<line x1="728" y1="538" x2="693" y2="538" stroke="#D85A30" stroke-width="1.2"/>
+<line x1="728" y1="606" x2="693" y2="606" stroke="#D85A30" stroke-width="1.2"/>
+
+<!-- Escritorio: derivación a TV y PC -->
+<line x1="338" y1="752" x2="338" y2="730" stroke="#D85A30" stroke-width="1.2" marker-end="url(#ac)"/>
+
+<!-- Label coaxial -->
+<text font-size="8" fill="#D85A30" x="270" y="68" text-anchor="middle" font-family="var(--font-sans)">— cable coaxial (serie) —</text>
+</g>
+
+<!-- ══════════════════════════════════════
+     CABLEADO ELÉCTRICO (azul)
+     Troncal pegado a paredes, interior al coaxial
+     Misma ruta pero desplazado 8px adentro
+══════════════════════════════════════ -->
+<g id="g-elec">
+
+<!-- Pared izquierda vertical (x=66) -->
+<line x1="66" y1="120" x2="66" y2="665" stroke="#185FA5" stroke-width="2" stroke-dasharray="5 3"/>
+<line x1="66" y1="120" x2="66" y2="66" stroke="#185FA5" stroke-width="2" stroke-dasharray="5 3"/>
+
+<!-- Pared superior (y=66) -->
+<line x1="66" y1="66" x2="510" y2="66" stroke="#185FA5" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#ae)"/>
+
+<!-- Columna almacén (x=510) -->
+<line x1="510" y1="66" x2="510" y2="318" stroke="#185FA5" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#ae)"/>
+
+<!-- Fila horizontal bajo almacén (y=245) -->
+<line x1="510" y1="245" x2="722" y2="245" stroke="#185FA5" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#ae)"/>
+
+<!-- Pared derecha (x=722) -->
+<line x1="722" y1="245" x2="722" y2="744" stroke="#185FA5" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#ae)"/>
+
+<!-- Pared inferior (y=744) -->
+<line x1="722" y1="744" x2="338" y2="744" stroke="#185FA5" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#ae)"/>
+
+<!-- Derivaciones eléctricas → NB -->
+<!-- Pared sup -->
+<line x1="122" y1="66" x2="122" y2="97" stroke="#185FA5" stroke-width="1.2"/>
+<line x1="242" y1="66" x2="242" y2="97" stroke="#185FA5" stroke-width="1.2"/>
+<line x1="362" y1="66" x2="362" y2="97" stroke="#185FA5" stroke-width="1.2"/>
+
+<!-- Pared izq -->
+<line x1="66" y1="145" x2="97" y2="145" stroke="#185FA5" stroke-width="1.2"/>
+<line x1="66" y1="255" x2="97" y2="255" stroke="#185FA5" stroke-width="1.2"/>
+<line x1="66" y1="365" x2="97" y2="365" stroke="#185FA5" stroke-width="1.2"/>
+<line x1="66" y1="475" x2="97" y2="475" stroke="#185FA5" stroke-width="1.2"/>
+<line x1="66" y1="585" x2="97" y2="585" stroke="#185FA5" stroke-width="1.2"/>
+
+<!-- Columna -->
+<line x1="510" y1="84" x2="473" y2="84" stroke="#185FA5" stroke-width="1.2"/>
+<line x1="510" y1="204" x2="473" y2="204" stroke="#185FA5" stroke-width="1.2"/>
+
+<!-- Fila horiz bajo almacén -->
+<line x1="568" y1="245" x2="568" y2="272" stroke="#185FA5" stroke-width="1.2"/>
+<line x1="660" y1="245" x2="660" y2="272" stroke="#185FA5" stroke-width="1.2"/>
+
+<!-- Pared derecha -->
+<line x1="722" y1="334" x2="688" y2="334" stroke="#185FA5" stroke-width="1.2"/>
+<line x1="722" y1="470" x2="688" y2="470" stroke="#185FA5" stroke-width="1.2"/>
+<line x1="722" y1="606" x2="688" y2="606" stroke="#185FA5" stroke-width="1.2"/>
+
+<!-- Escritorio + TV -->
+<line x1="338" y1="744" x2="338" y2="720" stroke="#185FA5" stroke-width="1.2" marker-end="url(#ae)"/>
+
+<text font-size="8" fill="#185FA5" x="680" y="760" text-anchor="middle" font-family="var(--font-sans)">— eléctrico —</text>
+</g>
+
+<!-- ══ ETIQUETA pared izq ducto ══ -->
+<text font-size="7" fill="#D85A30" x="54" y="440" text-anchor="middle" font-family="var(--font-sans)" transform="rotate(-90,54,440)">coaxial (serie)</text>
+<text font-size="7" fill="#185FA5" x="62" y="440" text-anchor="middle" font-family="var(--font-sans)" transform="rotate(-90,62,440)">eléctrico</text>
+
+<!-- Puerta label -->
+<text font-size="8" fill="#888780" x="80" y="763" font-family="var(--font-sans)">PUERTA</text>
+
+<!-- UPS label escritorio -->
+<text font-size="7" fill="#B4B2A9" x="280" y="710" font-family="var(--font-sans)">UPS16 = PC maestra + TV</text>
+
+</svg>
+
+  <div class="legend">
+    <div class="li"><div class="lb" style="background:#D85A30;"></div>Cable coaxial (red en serie)</div>
+    <div class="li"><div class="lb" style="background:#185FA5;"></div>Cableado eléctrico</div>
+    <div class="li"><div class="lb" style="background:#FAC775;border:1px solid #BA7517;"></div>No-break / UPS</div>
+    <div class="li"><div class="ls" style="background:#C08040;border:1px solid #8B5A28;"></div>Mesa / mueble</div>
+    <div class="li"><div class="ls" style="background:#2C2C2A;"></div>PC / pantalla</div>
+  </div>
+</div>
+
+<script>
+function toggle(mode) {
+  const co = document.getElementById('g-coax');
+  const el = document.getElementById('g-elec');
+  ['ba','bc','be'].forEach(id => document.getElementById(id).classList.remove('on'));
+  if(mode==='all')  { co.style.opacity=1; el.style.opacity=1; document.getElementById('ba').classList.add('on'); }
+  if(mode==='coax') { co.style.opacity=1; el.style.opacity=.07; document.getElementById('bc').classList.add('on'); }
+  if(mode==='elec') { co.style.opacity=.07; el.style.opacity=1; document.getElementById('be').classList.add('on'); }
+}
+</script>
+</body></html>
